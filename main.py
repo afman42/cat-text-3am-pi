@@ -10,6 +10,8 @@ def validate(text):
         raise ValueError("entry must be 1 to 120 characters")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     for fragment in ("94%", "bowl", "hallway"):
         if fragment not in text:
             raise ValueError("entry must contain %r" % fragment)
